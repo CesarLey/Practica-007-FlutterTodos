@@ -115,3 +115,10 @@ app.*.map.json
 
 # Generated l10n files
 lib/l10n/gen/
+
+# Branding generator backups and temp outputs
+assets/branding/backups_res/
+assets/branding/backups_res/*
+# optional: ignore any local script backups
+tools/*.bak
+tools/*corrupt*

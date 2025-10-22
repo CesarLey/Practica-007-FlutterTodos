@@ -166,6 +166,28 @@ flutter gen-l10n --arb-dir="lib/l10n/arb"
 
 Alternatively, run `flutter run` and code generation will take place automatically.
 
+---
+
+## Regenerar iconos y splash (branding)
+
+Este proyecto incluye un script PowerShell en `tools/generate_branding.ps1` que genera los mipmaps adaptativos y copia el splash desde `assets/branding/new_icon.png` y `assets/branding/new_splash.png`.
+
+Para regenerar localmente (Windows PowerShell):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\generate_branding.ps1
+```
+
+Después de ejecutar el script, reconstruye e instala la flavor deseada:
+
+```powershell
+flutter clean
+flutter build apk --debug --flavor development -t lib/main_development.dart
+C:\Users\<tu_usuario>\AppData\Local\Android\sdk\platform-tools\adb -s <device_id> install -r build\app\outputs\flutter-apk\app-development-debug.apk
+```
+
+Nota: por defecto los recursos generados quedan versionados en el repo; si prefieres regenerarlos en cada máquina se pueden añadir reglas adicionales a `.gitignore`.
+
 [coverage_badge]: coverage_badge.svg
 [flutter_localizations_link]: https://api.flutter.dev/flutter/flutter_localizations/flutter_localizations-library.html
 [internationalization_link]: https://flutter.dev/docs/development/accessibility-and-localization/internationalization
