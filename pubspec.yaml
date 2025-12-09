@@ -21,7 +21,7 @@ dependencies:
   local_storage_todos_api:
     path: packages/local_storage_todos_api
   meta: ^1.16.0
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.4
   todos_api:
     path: packages/todos_api
   todos_repository:
